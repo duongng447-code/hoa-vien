@@ -3,7 +3,7 @@ import { doc, getDoc, updateDoc, collection, query, where, getDocs, limit, addDo
 import { PETS, PET_BY } from './pets.js';
 import { sfx } from './audio.js';
 
-export const ADMIN_UID = 'DAN_UID_SLAYDOLAM_VAO_DAY';
+export const ADMIN_UID = 'ygTWxFf4YUhfTNQUW6H0BVeu8wk1';
 
 let db, onToast, onRedraw;
 export function initAdmin(database, getMe, getG, cb) { db = database; onToast = cb.toast; onRedraw = cb.redraw; }

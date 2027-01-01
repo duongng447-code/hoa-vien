@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Chess Arena Online</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b0f0c">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="loading">Đang tải Chess Arena...</div>
+<div id="authScreen" hidden></div>
+<div id="appScreen" hidden>
+  <header id="topbar">
+    <div class="brand" id="brand"><span class="logo">♞</span> Chess Arena</div>
+    <nav id="nav"></nav>
+    <div id="userbox"></div>
+  </header>
+  <main id="view"></main>
+  <nav id="mobilenav"></nav>
+</div>
+<div id="gameOverlay" hidden>
+  <div id="gameWrap">
+    <div id="boardColumn">
+      <div class="player-strip" id="topStrip"></div>
+      <div id="boardWrap"><div id="board"></div></div>
+      <div class="player-strip" id="bottomStrip"></div>
+    </div>
+    <aside id="sidePanel">
+      <div id="clockTop" class="clock"></div>
+      <div id="clockBottom" class="clock"></div>
+      <div id="movesBox"><div class="moves-title">Lịch sử nước đi</div><div id="movesList"></div></div>
+      <div id="chatBox">
+        <div class="moves-title">Chat trận đấu</div>
+        <div id="chatLog"></div>
+        <div class="chatrow"><input id="chatInput" maxlength="200" placeholder="Nhập tin nhắn..."><button id="chatSend">Gửi</button></div>
+      </div>
+      <div id="gameControls">
+        <button id="btnResign" class="danger">Đầu hàng</button>
+        <button id="btnDraw">Đề nghị hòa</button>
+        <button id="btnUndo">Hoàn tác</button>
+        <button id="btnFlip">Lật bàn</button>
+        <button id="btnReviewPrev">◀</button>
+        <button id="btnReviewNext">▶</button>
+        <button id="btnBack" class="ghost">Thoát</button>
+      </div>
+      <div id="statusLine"></div>
+    </aside>
+  </div>
+</div>
+<div id="modal" hidden></div>
+<div id="promoModal" hidden></div>
+<div id="resultModal" hidden></div>
+<div id="toast"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

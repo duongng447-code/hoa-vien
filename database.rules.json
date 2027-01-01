@@ -1,0 +1,65 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "users": {
+      ".read": "auth != null",
+      ".indexOn": ["elo", "lastGameAt"],
+      "$uid": {
+        ".write": "auth != null && (auth.uid == $uid || root.child('users').child(auth.uid).child('role').val() == 'admin')",
+        "elo": {
+          ".validate": "newData.isNumber() && newData.val() >= 100 && newData.val() <= 3000"
+        },
+        "banned": {
+          ".validate": "root.child('users').child(auth.uid).child('role').val() == 'admin' || !newData.exists()"
+        },
+        "role": {
+          ".validate": "root.child('users').child(auth.uid).child('role').val() == 'admin' || !newData.exists()"
+        }
+      }
+    },
+    "usernames": {
+      ".read": "auth != null",
+      "$name": {
+        ".write": "auth != null && (!data.exists() || data.val() == auth.uid)"
+      }
+    },
+    "presence": {
+      ".read": "auth != null",
+      "$uid": { ".write": "auth != null && auth.uid == $uid" }
+    },
+    "matchmaking": {
+      ".read": "auth != null",
+      "$uid": { ".write": "auth != null && auth.uid == $uid" }
+    },
+    "rooms": {
+      "$roomId": {
+        ".read": "auth != null",
+        ".write": "auth != null && (!data.exists() || (data.child('host/uid').val() == auth.uid || (data.child('guest/uid').exists() && data.child('guest/uid').val() == auth.uid) || data.child('status').val() == 'waiting'))"
+      }
+    },
+    "games": {
+      ".read": "auth != null",
+      ".indexOn": ["endedAt"],
+      "$gameId": {
+        ".write": "auth != null"
+      }
+    },
+    "friendRequests": {
+      "$uid": {
+        ".read": "auth != null && auth.uid == $uid",
+        "$from": { ".write": "auth != null && (auth.uid == $from || auth.uid == $uid)" }
+      }
+    },
+    "invites": {
+      "$uid": {
+        ".read": "auth != null && auth.uid == $uid",
+        "$roomId": { ".write": "auth != null && (auth.uid == $uid || auth.uid == data.child('from').val())" }
+      }
+    },
+    "reports": {
+      ".read": "root.child('users').child(auth.uid).child('role').val() == 'admin'",
+      "$id": { ".write": "auth != null" }
+    }
+  }
+}
